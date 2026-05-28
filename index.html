@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan TKP SKD - Paket 5</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #f0fff4; padding: 16px; }
+.container { max-width: 720px; margin: 0 auto; }
+#startScreen { display: flex; justify-content: center; align-items: center; min-height: 90vh; }
+.start-box { background: white; border-radius: 16px; padding: 36px 24px; text-align: center; max-width: 360px; width: 100%; box-shadow: 0 4px 20px rgba(0,0,0,0.12); border-top: 8px solid #2e7d32; }
+.start-box h2 { font-size: 22px; color: #202124; margin-bottom: 8px; }
+.start-sub { font-size: 14px; color: #5f6368; margin-bottom: 18px; }
+.info-box { background: #f0fff4; border-radius: 10px; padding: 14px; margin: 0 0 16px; text-align: left; font-size: 13px; color: #3c4043; line-height: 2.2; }
+.warn { font-size: 12px; color: #c5221f; margin-bottom: 18px; }
+.btn-start { background: #2e7d32; color: white; border: none; padding: 15px; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; width: 100%; }
+#mainContent { display: none; }
+.sticky-bar { position: -webkit-sticky; position: sticky; top: 0; z-index: 100; background: white; padding: 10px 14px; border-radius: 0 0 10px 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 14px; }
+.bar-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.prog-txt { font-size: 12px; color: #5f6368; }
+.timer { display: flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; }
+.t-blue { background: #e8f5e9; color: #2e7d32; }
+.t-orange { background: #fff3e0; color: #e65100; }
+.t-red { background: #fce8e6; color: #c5221f; }
+.timer-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.prog-track { background: #e8eaed; border-radius: 6px; height: 6px; }
+.prog-fill { background: #2e7d32; height: 6px; border-radius: 6px; width: 0%; }
+.header-card { background: white; border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border-top: 8px solid #2e7d32; }
+.header-card h1 { font-size: 18px; color: #202124; margin-bottom: 6px; }
+.header-card p { font-size: 13px; color: #5f6368; line-height: 1.6; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.bdg { background: #e8f5e9; color: #2e7d32; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.sec { background: white; border-radius: 10px; padding: 11px 18px; margin: 16px 0 8px; border-left: 5px solid #2e7d32; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+.sec h2 { font-size: 13px; color: #2e7d32; font-weight: 700; }
+.qcard { background: white; border-radius: 10px; padding: 16px 18px; margin-bottom: 9px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+.qcard.err { border-left: 4px solid #ea4335; }
+.qmeta { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; flex-wrap: wrap; }
+.qnum { background: #2e7d32; color: white; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 20px; }
+.qmat { background: #fce4ec; color: #c62828; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+.skbdg { display: none; margin-left: auto; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 10px; color: white; }
+.skbdg.on { display: inline-block; }
+.sk5 { background: #34a853; } .sk4 { background: #1a73e8; } .sk3 { background: #f9ab00; color: #333; } .sk2 { background: #ff7043; } .sk1 { background: #ea4335; }
+.qtxt { font-size: 13px; color: #202124; line-height: 1.7; margin-bottom: 12px; }
+.opts { display: flex; flex-direction: column; gap: 7px; }
+.opt { display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px; border-radius: 7px; border: 1px solid #dadce0; cursor: pointer; font-size: 13px; color: #3c4043; line-height: 1.5; -webkit-tap-highlight-color: transparent; }
+.opt input { margin-top: 2px; flex-shrink: 0; }
+.opt.sel { background: #e8f5e9; border-color: #2e7d32; color: #2e7d32; font-weight: 600; }
+.opt.ok { background: #e6f4ea; border-color: #34a853; color: #137333; font-weight: 600; }
+.opt.no { background: #fce8e6; border-color: #ea4335; color: #c5221f; }
+.submit-area { text-align: center; padding: 20px 0 40px; }
+.btn-sub { background: #2e7d32; color: white; border: none; padding: 14px 40px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.alrt { background: #fce8e6; color: #c5221f; padding: 11px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; display: none; }
+.alrt.on { display: block; }
+.res { display: none; background: white; border-radius: 12px; padding: 26px 20px; text-align: center; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+.res.on { display: block; }
+.res-score { font-size: 52px; font-weight: 700; color: #2e7d32; }
+.res-max { font-size: 15px; color: #5f6368; }
+.res-label { font-size: 16px; font-weight: 700; color: #202124; margin: 8px 0; }
+.res-sub { font-size: 13px; color: #5f6368; margin-bottom: 14px; }
+.res-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; margin: 12px 0; }
+.res-table th { background: #f1f3f4; color: #5f6368; padding: 7px 10px; font-weight: 700; }
+.res-table td { padding: 7px 10px; border-bottom: 1px solid #f1f3f4; }
+.pill { background: #e8f5e9; color: #2e7d32; padding: 2px 8px; border-radius: 10px; font-weight: 700; }
+.btn-rev { background: #34a853; color: white; border: none; padding: 11px 24px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; margin: 5px 3px; }
+.btn-rst { background: #f1f3f4; color: #3c4043; border: none; padding: 11px 24px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; margin: 5px 3px; }
+.overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 999; }
+.overlay.on { display: flex; justify-content: center; align-items: center; }
+.ov-box { background: white; border-radius: 14px; padding: 30px 24px; text-align: center; max-width: 320px; width: 88%; }
+.ov-box h2 { font-size: 20px; color: #c5221f; margin-bottom: 10px; }
+.ov-box p { font-size: 13px; color: #5f6368; margin-bottom: 18px; line-height: 1.6; }
+.btn-ov { background: #2e7d32; color: white; border: none; padding: 13px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; width: 100%; }
+.notice { background: #fff8e1; border: 1px solid #f9ab00; border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #7c5300; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="overlay" id="overlay">
+  <div class="ov-box">
+    <h2>Waktu Habis!</h2>
+    <p>20 menit telah berlalu. Jawaban yang sudah diisi tetap tersimpan dan langsung dihitung skornya.</p>
+    <button class="btn-ov" id="btnOv">Lihat Hasil Skor</button>
+  </div>
+</div>
+<div id="startScreen">
+  <div class="start-box">
+    <div style="font-size:48px;margin-bottom:12px;">&#127807;</div>
+    <h2>Latihan TKP SKD</h2>
+    <p class="start-sub">Paket 5 &mdash; Batch 9</p>
+    <div class="info-box">
+      &#128203; 45 Soal &mdash; 6 Bagian Materi<br>
+      &#9201; Waktu: <strong>20 Menit</strong><br>
+      &#127919; Skor Maksimal: <strong>225 Poin</strong><br>
+      &#128247; Bisa di HP dan laptop
+    </div>
+    <p class="warn">&#9888; Timer langsung berjalan saat Mulai!</p>
+    <button class="btn-start" id="btnMulai">Mulai Latihan &#9654;</button>
+  </div>
+</div>
+<div id="mainContent">
+  <div class="sticky-bar">
+    <div class="bar-row">
+      <span class="prog-txt" id="progTxt">0 / 45 dijawab</span>
+      <div class="timer t-blue" id="timerBox"><div class="timer-dot"></div><span id="timerTxt">20:00</span></div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+  <div class="header-card">
+    <h1>&#127807; Latihan TKP SKD &mdash; Paket 5</h1>
+    <p>Baca setiap soal dengan seksama lalu pilih jawaban terbaik. Skor dihitung otomatis setelah selesai.</p>
+    <div class="badges"><span class="bdg">45 Soal</span><span class="bdg">Batch 9</span><span class="bdg">Max 225</span><span class="bdg">20 Menit</span></div>
+  </div>
+  <div class="res" id="resPanel">
+    <div class="res-score" id="resScore">0</div>
+    <div class="res-max">dari 225 poin</div>
+    <div class="res-label" id="resLabel"></div>
+    <div class="res-sub" id="resSub"></div>
+    <table class="res-table" id="resTable"></table>
+    <div style="margin-top:12px;">
+      <button class="btn-rev" id="btnRev">&#128269; Lihat Jawaban Benar</button>
+      <button class="btn-rst" id="btnRst">&#128260; Ulangi</button>
+    </div>
+  </div>
+  <div class="alrt" id="alrt"></div>
+  <div id="formBody">
+<div class="sec"><h2>BAGIAN A: PELAYANAN PUBLIK</h2></div>
+<div class="qcard" id="q1">
+<div class="qmeta"><span class="qnum">Soal 1</span><span class="qmat">Pelayanan Publik</span><span class="skbdg" id="sb1"></span></div>
+<div class="qtxt">Anda Kepala Subbag Humas Dukcapil Medan. Warga komplain karena aplikasi KTP online error pasca-banjir 2026. Rekan divisi IT mengatakan bahwa server penuh dan membutuhkan peningkatan namun anggaran terbatas. Apa sikap Anda?</div>
+<div class="opts">
+<label class="opt" id="o1_0"><input type="radio" name="q1" value="0" onchange="onAns(1,0)"><span><strong>A.</strong> Saya tunggu instruksi Dirjen agar tidak menambah beban kerja staf.</span></label>
+<label class="opt" id="o1_1"><input type="radio" name="q1" value="1" onchange="onAns(1,1)"><span><strong>B.</strong> Saya koordinasikan IT dan anggaran, usulkan kuota prioritas warga difabel.</span></label>
+<label class="opt" id="o1_2"><input type="radio" name="q1" value="2" onchange="onAns(1,2)"><span><strong>C.</strong> Saya jelaskan ke warga bahwa sistem pusat sedang overload dan mohon bersabar.</span></label>
+<label class="opt" id="o1_3"><input type="radio" name="q1" value="3" onchange="onAns(1,3)"><span><strong>D.</strong> Saya inisiasi hybrid online-offline sambil buat dashboard real-time feedback.</span></label>
+<label class="opt" id="o1_4"><input type="radio" name="q1" value="4" onchange="onAns(1,4)"><span><strong>E.</strong> Saya abaikan keluhan, fokus promosi layanan online lain yang tidak memiliki gangguan.</span></label>
+</div>
+</div>
+<div class="qcard" id="q2">
+<div class="qmeta"><span class="qnum">Soal 2</span><span class="qmat">Pelayanan Publik</span><span class="skbdg" id="sb2"></span></div>
+<div class="qtxt">Sebagai CS Dinas Kesehatan Sumut, Anda mendapati lansia yang bingung dalam menggunakan app vaksin booster 2026. Respons Anda?</div>
+<div class="opts">
+<label class="opt" id="o2_0"><input type="radio" name="q2" value="0" onchange="onAns(2,0)"><span><strong>A.</strong> Saya suruh lansia download app sendiri sesuai SOP digitalisasi.</span></label>
+<label class="opt" id="o2_1"><input type="radio" name="q2" value="1" onchange="onAns(2,1)"><span><strong>B.</strong> Saya bantu daftar manual sambil koordinasi dokter buat shift khusus.</span></label>
+<label class="opt" id="o2_2"><input type="radio" name="q2" value="2" onchange="onAns(2,2)"><span><strong>C.</strong> Saya mengatakan bahwa aplikasi wajib nasional, pelayanan offline hanya untuk kuota terbatas.</span></label>
+<label class="opt" id="o2_3"><input type="radio" name="q2" value="3" onchange="onAns(2,3)"><span><strong>D.</strong> Saya buat helpdesk lansia dan training CS satu desa dalam seminggu.</span></label>
+<label class="opt" id="o2_4"><input type="radio" name="q2" value="4" onchange="onAns(2,4)"><span><strong>E.</strong> Saya prioritaskan vaksin anak muda dulu biar target nasional tercapai.</span></label>
+</div>
+</div>
+<div class="qcard" id="q3">
+<div class="qmeta"><span class="qnum">Soal 3</span><span class="qmat">Pelayanan Publik</span><span class="skbdg" id="sb3"></span></div>
+<div class="qtxt">Anda bekerja sebagai staf Dukcapil, tetangga Anda yang miskin tidak terdata sebagai penerima bansos DTKS meminta bantuan kepada anda. Setelah anda konfirmasi, Kelurahan bilang "data sudah final". Sikap Anda?</div>
+<div class="opts">
+<label class="opt" id="o3_0"><input type="radio" name="q3" value="0" onchange="onAns(3,0)"><span><strong>A.</strong> Saya sarankan tetangga urus sendiri ke kelurahan yang berwenang.</span></label>
+<label class="opt" id="o3_1"><input type="radio" name="q3" value="1" onchange="onAns(3,1)"><span><strong>B.</strong> Saya verifikasi data ke DTKS pusat dan laporkan ke camat.</span></label>
+<label class="opt" id="o3_2"><input type="radio" name="q3" value="2" onchange="onAns(3,2)"><span><strong>C.</strong> Saya anggap biasa, distribusi bansos memang sering ada kesalahan.</span></label>
+<label class="opt" id="o3_3"><input type="radio" name="q3" value="3" onchange="onAns(3,3)"><span><strong>D.</strong> Saya bentuk tim cross-kelurahan untuk verifikasi ulang seluruh data penerima.</span></label>
+<label class="opt" id="o3_4"><input type="radio" name="q3" value="4" onchange="onAns(3,4)"><span><strong>E.</strong> Saya tidak ikut campur karena bukan ranah tugas Dukcapil.</span></label>
+</div>
+</div>
+<div class="qcard" id="q4">
+<div class="qmeta"><span class="qnum">Soal 4</span><span class="qmat">Pelayanan Publik</span><span class="skbdg" id="sb4"></span></div>
+<div class="qtxt">Anda sedang melakukan inspeksi Posyandu, sesampainya di sana terdapat ibu hamil yang komplain bahwa obat sering kurang stok, petugas pencatat sakit. Apa tindakan yang dapat dilakukan?</div>
+<div class="opts">
+<label class="opt" id="o4_0"><input type="radio" name="q4" value="0" onchange="onAns(4,0)"><span><strong>A.</strong> Saya fokus inspeksi stok obat sesuai tugas pokok pembinaan.</span></label>
+<label class="opt" id="o4_1"><input type="radio" name="q4" value="1" onchange="onAns(4,1)"><span><strong>B.</strong> Saya bantu layani ibu hamil sambil catat kebutuhan ke puskesmas.</span></label>
+<label class="opt" id="o4_2"><input type="radio" name="q4" value="2" onchange="onAns(4,2)"><span><strong>C.</strong> Saya sarankan ibu beli obat di apotek swasta terdekat dulu.</span></label>
+<label class="opt" id="o4_3"><input type="radio" name="q4" value="3" onchange="onAns(4,3)"><span><strong>D.</strong> Saya koordinasi puskesmas dan posyandu tetangga untuk mengirimkan stok darurat.</span></label>
+<label class="opt" id="o4_4"><input type="radio" name="q4" value="4" onchange="onAns(4,4)"><span><strong>E.</strong> Saya tunggu petugas sembuh besok, hari ini libur Posyandu.</span></label>
+</div>
+</div>
+<div class="qcard" id="q5">
+<div class="qmeta"><span class="qnum">Soal 5</span><span class="qmat">Pelayanan Publik</span><span class="skbdg" id="sb5"></span></div>
+<div class="qtxt">Anda diarahkan atasan untuk mengikuti pelatihan digitalisasi PBB dan jadwal yang ditentukan ternyata bentrok dengan libur Lebaran. Sikap Anda?</div>
+<div class="opts">
+<label class="opt" id="o5_0"><input type="radio" name="q5" value="0" onchange="onAns(5,0)"><span><strong>A.</strong> Saya izin tidak mengikuti pelatihan karena libur Lebaran prioritas keluarga.</span></label>
+<label class="opt" id="o5_1"><input type="radio" name="q5" value="1" onchange="onAns(5,1)"><span><strong>B.</strong> Saya ikut pelatihan penuh dan reschedule jadwal berlibur ke hari lain.</span></label>
+<label class="opt" id="o5_2"><input type="radio" name="q5" value="2" onchange="onAns(5,2)"><span><strong>C.</strong> Saya ikut via Zoom sambil santai di rumah libur.</span></label>
+<label class="opt" id="o5_3"><input type="radio" name="q5" value="3" onchange="onAns(5,3)"><span><strong>D.</strong> Saya ikut full training dan share materi ke tim, serta memberikan pengertian kepada keluarga untuk memahami kondisi.</span></label>
+<label class="opt" id="o5_4"><input type="radio" name="q5" value="4" onchange="onAns(5,4)"><span><strong>E.</strong> Saya minta panitia ganti jadwal sesuai kebutuhan pribadi.</span></label>
+</div>
+</div>
+<div class="qcard" id="q6">
+<div class="qmeta"><span class="qnum">Soal 6</span><span class="qmat">Pelayanan Publik</span><span class="skbdg" id="sb6"></span></div>
+<div class="qtxt">Warga komplain tagihan PDAM melonjak 300% tapi pemakaian normal. Petugas curiga kebocoran pipa. Sebagai seorang petugas pencatatan apa yang sebaiknya dilakukan?</div>
+<div class="opts">
+<label class="opt" id="o6_0"><input type="radio" name="q6" value="0" onchange="onAns(6,0)"><span><strong>A.</strong> Saya anggap wajar fluktuasi bulanan rumah tangga.</span></label>
+<label class="opt" id="o6_1"><input type="radio" name="q6" value="1" onchange="onAns(6,1)"><span><strong>B.</strong> Saya jadwalkan pengecekan pipa oleh tim teknis lapangan.</span></label>
+<label class="opt" id="o6_2"><input type="radio" name="q6" value="2" onchange="onAns(6,2)"><span><strong>C.</strong> Saya tampung keluhan untuk evaluasi tahun depan.</span></label>
+<label class="opt" id="o6_3"><input type="radio" name="q6" value="3" onchange="onAns(6,3)"><span><strong>D.</strong> Saya koordinasi kondisi meteran dengan tim teknis dan tagihan jadi gratis.</span></label>
+<label class="opt" id="o6_4"><input type="radio" name="q6" value="4" onchange="onAns(6,4)"><span><strong>E.</strong> Saya tunggu keluhan berhenti sendiri seperti bulan lalu.</span></label>
+</div>
+</div>
+<div class="qcard" id="q7">
+<div class="qmeta"><span class="qnum">Soal 7</span><span class="qmat">Pelayanan Publik</span><span class="skbdg" id="sb7"></span></div>
+<div class="qtxt">Anda pegawai Disnaker yang bertugas sebagai pencari kerja bagi difabel. Apa tindakan yang paling efektif?</div>
+<div class="opts">
+<label class="opt" id="o7_0"><input type="radio" name="q7" value="0" onchange="onAns(7,0)"><span><strong>A.</strong> Saya sarankan cari lowongan swasta via marketplace.</span></label>
+<label class="opt" id="o7_1"><input type="radio" name="q7" value="1" onchange="onAns(7,1)"><span><strong>B.</strong> Saya konfirmasi panitia job fair dan usul kuota inklusi.</span></label>
+<label class="opt" id="o7_2"><input type="radio" name="q7" value="2" onchange="onAns(7,2)"><span><strong>C.</strong> Saya anggap wajar jika difabel ikut job fair kompetitif.</span></label>
+<label class="opt" id="o7_3"><input type="radio" name="q7" value="3" onchange="onAns(7,3)"><span><strong>D.</strong> Saya buat job matching khusus difabel dengan MoU perusahaan inklusi.</span></label>
+<label class="opt" id="o7_4"><input type="radio" name="q7" value="4" onchange="onAns(7,4)"><span><strong>E.</strong> Saya tidak ikut campur urusan panitia job fair.</span></label>
+</div>
+</div>
+<div class="qcard" id="q8">
+<div class="qmeta"><span class="qnum">Soal 8</span><span class="qmat">Pelayanan Publik</span><span class="skbdg" id="sb8"></span></div>
+<div class="qtxt">Pengguna aplikasi SP4N-LAPOR! mengajukan komplain layanan terlambat selama 30 hari. Padahal informasi di dashboard mengatakan bahwa target 7 hari selesai. Respons Anda sebagai staf informasi adalah?</div>
+<div class="opts">
+<label class="opt" id="o8_0"><input type="radio" name="q8" value="0" onchange="onAns(8,0)"><span><strong>A.</strong> Saya jawab "sedang proses sesuai antrean".</span></label>
+<label class="opt" id="o8_1"><input type="radio" name="q8" value="1" onchange="onAns(8,1)"><span><strong>B.</strong> Saya cek SOP internal dan follow up dinas.</span></label>
+<label class="opt" id="o8_2"><input type="radio" name="q8" value="2" onchange="onAns(8,2)"><span><strong>C.</strong> Saya tutup laporan setelah 3x follow up standar.</span></label>
+<label class="opt" id="o8_3"><input type="radio" name="q8" value="3" onchange="onAns(8,3)"><span><strong>D.</strong> Saya analisis root cause dan melakukan koordinasi workflow digital.</span></label>
+<label class="opt" id="o8_4"><input type="radio" name="q8" value="4" onchange="onAns(8,4)"><span><strong>E.</strong> Saya forward ke helpdesk pusat tanpa follow up.</span></label>
+</div>
+</div>
+<div class="qcard" id="q9">
+<div class="qmeta"><span class="qnum">Soal 9</span><span class="qmat">Pelayanan Publik</span><span class="skbdg" id="sb9"></span></div>
+<div class="qtxt">Pasien COVID yang sedang menjalani isolasi komplain oksigen habis tengah malam. Logistik bilang besok pagi seluruh perlengkapan baru tiba. Respons terbaik yang dapat dilakukan adalah?</div>
+<div class="opts">
+<label class="opt" id="o9_0"><input type="radio" name="q9" value="0" onchange="onAns(9,0)"><span><strong>A.</strong> Saya bilang sabar, karena pagi stok baru pasti datang.</span></label>
+<label class="opt" id="o9_1"><input type="radio" name="q9" value="1" onchange="onAns(9,1)"><span><strong>B.</strong> Saya koordinasi rumah sakit tetangga untuk dapat mengirimkan oksigen darurat.</span></label>
+<label class="opt" id="o9_2"><input type="radio" name="q9" value="2" onchange="onAns(9,2)"><span><strong>C.</strong> Saya catat keluhan untuk rapat mingguan.</span></label>
+<label class="opt" id="o9_3"><input type="radio" name="q9" value="3" onchange="onAns(9,3)"><span><strong>D.</strong> Saya aktifkan SOP darurat dan berkoordinasi pada setiap elemen untuk membuka stok buffer.</span></label>
+<label class="opt" id="o9_4"><input type="radio" name="q9" value="4" onchange="onAns(9,4)"><span><strong>E.</strong> Saya anggap risiko isolasi mandiri akan seperti ini dan pasti akan bisa tertangani.</span></label>
+</div>
+</div>
+<div class="qcard" id="q10">
+<div class="qmeta"><span class="qnum">Soal 10</span><span class="qmat">Pelayanan Publik</span><span class="skbdg" id="sb10"></span></div>
+<div class="qtxt">Warga miskin tak dapat PKH karena KTP beda domisili. Sebagai seorang gubernur baru tindakan Anda sebaiknya?</div>
+<div class="opts">
+<label class="opt" id="o10_0"><input type="radio" name="q10" value="0" onchange="onAns(10,0)"><span><strong>A.</strong> Saya arahkan untuk pindah KTP sesuai domisili sekarang.</span></label>
+<label class="opt" id="o10_1"><input type="radio" name="q10" value="1" onchange="onAns(10,1)"><span><strong>B.</strong> Saya cek data terpadu dan akan berkoordinasi dengan Dinas Sosial.</span></label>
+<label class="opt" id="o10_2"><input type="radio" name="q10" value="2" onchange="onAns(10,2)"><span><strong>C.</strong> Saya anggap prosedur KTP wajib dipenuhi.</span></label>
+<label class="opt" id="o10_3"><input type="radio" name="q10" value="3" onchange="onAns(10,3)"><span><strong>D.</strong> Saya usulkan kepada warga untuk mengecek proses bantuan jika nanti ada lagi.</span></label>
+<label class="opt" id="o10_4"><input type="radio" name="q10" value="4" onchange="onAns(10,4)"><span><strong>E.</strong> Saya tidak urus karena itu merupakan tugas Dinas Sosial.</span></label>
+</div>
+</div>
+<div class="sec"><h2>BAGIAN B: JEJARING KERJA</h2></div>
+<div class="qcard" id="q11">
+<div class="qmeta"><span class="qnum">Soal 11</span><span class="qmat">Jejaring Kerja</span><span class="skbdg" id="sb11"></span></div>
+<div class="qtxt">Rekan senior tolak penerapan aplikasi e-office baru, akibatnya laporan proyek telat terkumpul dari deadline 3 hari lalu. Sebagai koordinator sikap Anda?</div>
+<div class="opts">
+<label class="opt" id="o11_0"><input type="radio" name="q11" value="0" onchange="onAns(11,0)"><span><strong>A.</strong> Saya biarkan, karena fokus laporan saya juga banyak.</span></label>
+<label class="opt" id="o11_1"><input type="radio" name="q11" value="1" onchange="onAns(11,1)"><span><strong>B.</strong> Saya berikan teguran lisan dan menjelaskan manfaat serta menerapkan training bersama.</span></label>
+<label class="opt" id="o11_2"><input type="radio" name="q11" value="2" onchange="onAns(11,2)"><span><strong>C.</strong> Saya lapor atasan agar diberikan sanksi disiplin.</span></label>
+<label class="opt" id="o11_3"><input type="radio" name="q11" value="3" onchange="onAns(11,3)"><span><strong>D.</strong> Saya memberikan sanksi tegas karena perbuatannya dapat mengganggu pekerjaan.</span></label>
+<label class="opt" id="o11_4"><input type="radio" name="q11" value="4" onchange="onAns(11,4)"><span><strong>E.</strong> Saya ganti rekan senior dengan junior lincah.</span></label>
+</div>
+</div>
+<div class="qcard" id="q12">
+<div class="qmeta"><span class="qnum">Soal 12</span><span class="qmat">Jejaring Kerja</span><span class="skbdg" id="sb12"></span></div>
+<div class="qtxt">Divisi sales mengalami profit minus 20% dan mereka meminta bantuan tim marketing Anda. Sedangkan tim anda juga memiliki target ketat yang harus dipenuhi. Sikap anda?</div>
+<div class="opts">
+<label class="opt" id="o12_0"><input type="radio" name="q12" value="0" onchange="onAns(12,0)"><span><strong>A.</strong> Saya tolak, fokus capai target divisi sendiri.</span></label>
+<label class="opt" id="o12_1"><input type="radio" name="q12" value="1" onchange="onAns(12,1)"><span><strong>B.</strong> Saya bantu dan buat strategi digital cross-divisi.</span></label>
+<label class="opt" id="o12_2"><input type="radio" name="q12" value="2" onchange="onAns(12,2)"><span><strong>C.</strong> Saya kasih tips umum tanpa turun tangan.</span></label>
+<label class="opt" id="o12_3"><input type="radio" name="q12" value="3" onchange="onAns(12,3)"><span><strong>D.</strong> Saya membentuk tim task force sales sehingga target marketing tercapai bersama.</span></label>
+<label class="opt" id="o12_4"><input type="radio" name="q12" value="4" onchange="onAns(12,4)"><span><strong>E.</strong> Saya anggap masalah internal divisi sales.</span></label>
+</div>
+</div>
+<div class="qcard" id="q13">
+<div class="qmeta"><span class="qnum">Soal 13</span><span class="qmat">Jejaring Kerja</span><span class="skbdg" id="sb13"></span></div>
+<div class="qtxt">Rekan Anda sukses besar dalam proyek tender nasional. Namun pimpinan anda tidak memberikan apresiasi. Sikap Anda?</div>
+<div class="opts">
+<label class="opt" id="o13_0"><input type="radio" name="q13" value="0" onchange="onAns(13,0)"><span><strong>A.</strong> Saya anggap hal biasa karena rekan tidak punya koneksi.</span></label>
+<label class="opt" id="o13_1"><input type="radio" name="q13" value="1" onchange="onAns(13,1)"><span><strong>B.</strong> Saya beri apresiasi pribadi saat rapat bulanan.</span></label>
+<label class="opt" id="o13_2"><input type="radio" name="q13" value="2" onchange="onAns(13,2)"><span><strong>C.</strong> Saya menjelaskan kemampuan rekan kepada pimpinan dan mengucapkan selamat.</span></label>
+<label class="opt" id="o13_3"><input type="radio" name="q13" value="3" onchange="onAns(13,3)"><span><strong>D.</strong> Saya usul penghargaan kinerja berbasis kontribusi tim saja.</span></label>
+<label class="opt" id="o13_4"><input type="radio" name="q13" value="4" onchange="onAns(13,4)"><span><strong>E.</strong> Saya tidak komentar, bukan urusan saya.</span></label>
+</div>
+</div>
+<div class="qcard" id="q14">
+<div class="qmeta"><span class="qnum">Soal 14</span><span class="qmat">Jejaring Kerja</span><span class="skbdg" id="sb14"></span></div>
+<div class="qtxt">Panitia job fair meminta bantuan tenda dan sound system dadakan. Sedangkan tim logistik Anda sibuk?</div>
+<div class="opts">
+<label class="opt" id="o14_0"><input type="radio" name="q14" value="0" onchange="onAns(14,0)"><span><strong>A.</strong> Saya tolak karena pekerjaan tim logistik sedang overload.</span></label>
+<label class="opt" id="o14_1"><input type="radio" name="q14" value="1" onchange="onAns(14,1)"><span><strong>B.</strong> Saya pinjamkan tenda saja tanpa sound.</span></label>
+<label class="opt" id="o14_2"><input type="radio" name="q14" value="2" onchange="onAns(14,2)"><span><strong>C.</strong> Saya koordinasi vendor external bersama panitia.</span></label>
+<label class="opt" id="o14_3"><input type="radio" name="q14" value="3" onchange="onAns(14,3)"><span><strong>D.</strong> Saya realokasi logistik dan berikan training panitia mandiri.</span></label>
+<label class="opt" id="o14_4"><input type="radio" name="q14" value="4" onchange="onAns(14,4)"><span><strong>E.</strong> Saya bantu mengurus keperluan panitia.</span></label>
+</div>
+</div>
+<div class="qcard" id="q15">
+<div class="qmeta"><span class="qnum">Soal 15</span><span class="qmat">Jejaring Kerja</span><span class="skbdg" id="sb15"></span></div>
+<div class="qtxt">Atasan meminta rekap 5 tahun manual kepada anda padahal ada aplikasi baru. Tindakan yang harus dilakukan adalah?</div>
+<div class="opts">
+<label class="opt" id="o15_0"><input type="radio" name="q15" value="0" onchange="onAns(15,0)"><span><strong>A.</strong> Saya kerjakan manual meski butuh 3 hari.</span></label>
+<label class="opt" id="o15_1"><input type="radio" name="q15" value="1" onchange="onAns(15,1)"><span><strong>B.</strong> Saya menggunakan aplikasi dan menginformasikan keunggulannya kepada atasan.</span></label>
+<label class="opt" id="o15_2"><input type="radio" name="q15" value="2" onchange="onAns(15,2)"><span><strong>C.</strong> Saya minta staf untuk membuat laporan dengan aplikasi tersebut.</span></label>
+<label class="opt" id="o15_3"><input type="radio" name="q15" value="3" onchange="onAns(15,3)"><span><strong>D.</strong> Saya minta atasan buat SOP dalam pelaksanaan tugas.</span></label>
+<label class="opt" id="o15_4"><input type="radio" name="q15" value="4" onchange="onAns(15,4)"><span><strong>E.</strong> Saya menjelaskan manfaat penggunaan aplikasi dan mengerjakan rekap setelah pemberian izin atasan.</span></label>
+</div>
+</div>
+<div class="qcard" id="q16">
+<div class="qmeta"><span class="qnum">Soal 16</span><span class="qmat">Jejaring Kerja</span><span class="skbdg" id="sb16"></span></div>
+<div class="qtxt">Divisi lain kesulitan dalam mengerjakan proposal MoU tender nasional, Anda ingin membantu tetapi tim Anda juga menghadapi deadline ketat. Tindakan anda?</div>
+<div class="opts">
+<label class="opt" id="o16_0"><input type="radio" name="q16" value="0" onchange="onAns(16,0)"><span><strong>A.</strong> Saya tolak sopan, fokus target divisi sendiri.</span></label>
+<label class="opt" id="o16_1"><input type="radio" name="q16" value="1" onchange="onAns(16,1)"><span><strong>B.</strong> Saya bantu 2 jam konsultasi strategi tender.</span></label>
+<label class="opt" id="o16_2"><input type="radio" name="q16" value="2" onchange="onAns(16,2)"><span><strong>C.</strong> Saya kasih kontak vendor biasa kami saja.</span></label>
+<label class="opt" id="o16_3"><input type="radio" name="q16" value="3" onchange="onAns(16,3)"><span><strong>D.</strong> Saya arahkan mereka diskusi lintas divisi lain.</span></label>
+<label class="opt" id="o16_4"><input type="radio" name="q16" value="4" onchange="onAns(16,4)"><span><strong>E.</strong> Saya anggap urusan bisnis divisi lain.</span></label>
+</div>
+</div>
+<div class="qcard" id="q17">
+<div class="qmeta"><span class="qnum">Soal 17</span><span class="qmat">Jejaring Kerja</span><span class="skbdg" id="sb17"></span></div>
+<div class="qtxt">Rekan lama anda ternyata adalah pembimbing lapangan yang akan bekerja sama dengan kantor tempat anda bekerja, namun karena hubungan masa kuliah yang buruk. Sebagai ketua koordinasi tindakan anda?</div>
+<div class="opts">
+<label class="opt" id="o17_0"><input type="radio" name="q17" value="0" onchange="onAns(17,0)"><span><strong>A.</strong> Saya tetap profesional fokus melakukan pekerjaan.</span></label>
+<label class="opt" id="o17_1"><input type="radio" name="q17" value="1" onchange="onAns(17,1)"><span><strong>B.</strong> Saya koordinasi demi kepentingan kantor.</span></label>
+<label class="opt" id="o17_2"><input type="radio" name="q17" value="2" onchange="onAns(17,2)"><span><strong>C.</strong> Saya minta ganti pembimbing lapangan lain.</span></label>
+<label class="opt" id="o17_3"><input type="radio" name="q17" value="3" onchange="onAns(17,3)"><span><strong>D.</strong> Saya tetap dialog profesional demi kantor.</span></label>
+<label class="opt" id="o17_4"><input type="radio" name="q17" value="4" onchange="onAns(17,4)"><span><strong>E.</strong> Saya abaikan rekan, fokus bekerja saja.</span></label>
+</div>
+</div>
+<div class="qcard" id="q18">
+<div class="qmeta"><span class="qnum">Soal 18</span><span class="qmat">Jejaring Kerja</span><span class="skbdg" id="sb18"></span></div>
+<div class="qtxt">Ketua acara tahun lalu banyak sekali memiliki kekurangan, namun karena dia adalah senior maka rekan minta ikuti saja pola senior tersebut dalam pelaksanaan acara tahun ini. Sikap anda?</div>
+<div class="opts">
+<label class="opt" id="o18_0"><input type="radio" name="q18" value="0" onchange="onAns(18,0)"><span><strong>A.</strong> Saya sampaikan pengalaman sukses saja.</span></label>
+<label class="opt" id="o18_1"><input type="radio" name="q18" value="1" onchange="onAns(18,1)"><span><strong>B.</strong> Saya share semua pengalaman termasuk kekurangan.</span></label>
+<label class="opt" id="o18_2"><input type="radio" name="q18" value="2" onchange="onAns(18,2)"><span><strong>C.</strong> Saya buat forum tim lama dan baru untuk evaluasi pola.</span></label>
+<label class="opt" id="o18_3"><input type="radio" name="q18" value="3" onchange="onAns(18,3)"><span><strong>D.</strong> Saya ikut pola lama karena waktu mepet.</span></label>
+<label class="opt" id="o18_4"><input type="radio" name="q18" value="4" onchange="onAns(18,4)"><span><strong>E.</strong> Saya tolak diminta berbagi pengalaman.</span></label>
+</div>
+</div>
+<div class="qcard" id="q19">
+<div class="qmeta"><span class="qnum">Soal 19</span><span class="qmat">Jejaring Kerja</span><span class="skbdg" id="sb19"></span></div>
+<div class="qtxt">Rapat penting hari ini mendadak digelar bersamaan dengan pertemuan janji pelanggan penting. Sebagai sales manager anda akan?</div>
+<div class="opts">
+<label class="opt" id="o19_0"><input type="radio" name="q19" value="0" onchange="onAns(19,0)"><span><strong>A.</strong> Saya hadir rapat sebentar untuk mendengar poin utama.</span></label>
+<label class="opt" id="o19_1"><input type="radio" name="q19" value="1" onchange="onAns(19,1)"><span><strong>B.</strong> Saya prioritaskan pelanggan dan meminta notulensi rapat via WA.</span></label>
+<label class="opt" id="o19_2"><input type="radio" name="q19" value="2" onchange="onAns(19,2)"><span><strong>C.</strong> Saya usulkan agar bisa mengikuti rapat hybrid untuk fleksibel.</span></label>
+<label class="opt" id="o19_3"><input type="radio" name="q19" value="3" onchange="onAns(19,3)"><span><strong>D.</strong> Saya atur ulang jadwal pelanggan post-rapat.</span></label>
+<label class="opt" id="o19_4"><input type="radio" name="q19" value="4" onchange="onAns(19,4)"><span><strong>E.</strong> Saya skip rapat karena pelanggan nomor satu.</span></label>
+</div>
+</div>
+<div class="qcard" id="q20">
+<div class="qmeta"><span class="qnum">Soal 20</span><span class="qmat">Jejaring Kerja</span><span class="skbdg" id="sb20"></span></div>
+<div class="qtxt">Program kompetensi internasional yang akan diselenggarakan mewajibkan seluruh peserta yang hadir bisa menggunakan perangkat lunak versi terbaru, tetapi pihak internal kantor tidak memiliki karyawan yang memenuhi syarat. Sebagai HR Manager apa tindakan anda?</div>
+<div class="opts">
+<label class="opt" id="o20_0"><input type="radio" name="q20" value="0" onchange="onAns(20,0)"><span><strong>A.</strong> Saya cari karyawan dari eksternal perusahaan yang terpercaya.</span></label>
+<label class="opt" id="o20_1"><input type="radio" name="q20" value="1" onchange="onAns(20,1)"><span><strong>B.</strong> Saya optimalkan SDM internal dulu walaupun tidak mengerti.</span></label>
+<label class="opt" id="o20_2"><input type="radio" name="q20" value="2" onchange="onAns(20,2)"><span><strong>C.</strong> Saya yakinkan direksi untuk melakukan pelatihan singkat kepada karyawan.</span></label>
+<label class="opt" id="o20_3"><input type="radio" name="q20" value="3" onchange="onAns(20,3)"><span><strong>D.</strong> Saya bentuk tim khusus dalam proses pelatihan dan pelaksanaan.</span></label>
+<label class="opt" id="o20_4"><input type="radio" name="q20" value="4" onchange="onAns(20,4)"><span><strong>E.</strong> Saya tunda mengikuti program sampai ada ahli.</span></label>
+</div>
+</div>
+<div class="sec"><h2>BAGIAN C: SOSIAL BUDAYA</h2></div>
+<div class="qcard" id="q21">
+<div class="qmeta"><span class="qnum">Soal 21</span><span class="qmat">Sosial Budaya</span><span class="skbdg" id="sb21"></span></div>
+<div class="qtxt">Anda junior leader tim proyek multikultur, senior konflik dengan ide desain yang anda buat karena dianggap terlalu-modern. Sikap anda?</div>
+<div class="opts">
+<label class="opt" id="o21_0"><input type="radio" name="q21" value="0" onchange="onAns(21,0)"><span><strong>A.</strong> Saya diam, tunggu senior selesaikan sendiri.</span></label>
+<label class="opt" id="o21_1"><input type="radio" name="q21" value="1" onchange="onAns(21,1)"><span><strong>B.</strong> Saya mediasi apapun yang diinginkan senior.</span></label>
+<label class="opt" id="o21_2"><input type="radio" name="q21" value="2" onchange="onAns(21,2)"><span><strong>C.</strong> Saya ajak diskusi terbuka dan cari titik temu desain yang mengakomodasi kedua perspektif.</span></label>
+<label class="opt" id="o21_3"><input type="radio" name="q21" value="3" onchange="onAns(21,3)"><span><strong>D.</strong> Saya usulkan uji coba kedua desain dan pilih berdasarkan feedback tim.</span></label>
+<label class="opt" id="o21_4"><input type="radio" name="q21" value="4" onchange="onAns(21,4)"><span><strong>E.</strong> Saya ganti anggota yang selalu konflik.</span></label>
+</div>
+</div>
+<div class="qcard" id="q22">
+<div class="qmeta"><span class="qnum">Soal 22</span><span class="qmat">Sosial Budaya</span><span class="skbdg" id="sb22"></span></div>
+<div class="qtxt">Supervisor baru yang berasal dari kota A berbicara dengan nada keras dan mendapatkan kecaman dari warga B yang berbicara dengan halus. Sebagai manajer tindakan anda?</div>
+<div class="opts">
+<label class="opt" id="o22_0"><input type="radio" name="q22" value="0" onchange="onAns(22,0)"><span><strong>A.</strong> Saya biarkan, urusan pribadi karyawan.</span></label>
+<label class="opt" id="o22_1"><input type="radio" name="q22" value="1" onchange="onAns(22,1)"><span><strong>B.</strong> Saya mediasi budaya bicara keras dan halus.</span></label>
+<label class="opt" id="o22_2"><input type="radio" name="q22" value="2" onchange="onAns(22,2)"><span><strong>C.</strong> Saya training komunikasi semua karyawan.</span></label>
+<label class="opt" id="o22_3"><input type="radio" name="q22" value="3" onchange="onAns(22,3)"><span><strong>D.</strong> Saya buat panduan komunikasi lintas budaya.</span></label>
+<label class="opt" id="o22_4"><input type="radio" name="q22" value="4" onchange="onAns(22,4)"><span><strong>E.</strong> Saya pindah supervisor ke cabang lain.</span></label>
+</div>
+</div>
+<div class="qcard" id="q23">
+<div class="qmeta"><span class="qnum">Soal 23</span><span class="qmat">Sosial Budaya</span><span class="skbdg" id="sb23"></span></div>
+<div class="qtxt">Rapat walikota hari ini sedang membahas bansos bencana yang ternyata memiliki anggaran terbatas karena anggaran sudah dialokasi kepada proyek lain. Sebagai Kepala dinas apa tindakan anda?</div>
+<div class="opts">
+<label class="opt" id="o23_0"><input type="radio" name="q23" value="0" onchange="onAns(23,0)"><span><strong>A.</strong> Saya cari dinas lain yang memiliki anggaran sesuai.</span></label>
+<label class="opt" id="o23_1"><input type="radio" name="q23" value="1" onchange="onAns(23,1)"><span><strong>B.</strong> Saya usul bantuan sesuai kemampuan dinas dan alokasikan dengan terperinci.</span></label>
+<label class="opt" id="o23_2"><input type="radio" name="q23" value="2" onchange="onAns(23,2)"><span><strong>C.</strong> Saya turun langsung bantu korban bencana.</span></label>
+<label class="opt" id="o23_3"><input type="radio" name="q23" value="3" onchange="onAns(23,3)"><span><strong>D.</strong> Saya koordinasi lintas dinas agar mendapat alokasi sesuai anggaran.</span></label>
+<label class="opt" id="o23_4"><input type="radio" name="q23" value="4" onchange="onAns(23,4)"><span><strong>E.</strong> Saya pinjamkan aset dinas operasional.</span></label>
+</div>
+</div>
+<div class="qcard" id="q24">
+<div class="qmeta"><span class="qnum">Soal 24</span><span class="qmat">Sosial Budaya</span><span class="skbdg" id="sb24"></span></div>
+<div class="qtxt">Kantor anda memiliki tim yang terdiri dari anak muda kreatif tapi seringkali mereka malas dalam menjalankan tugas sesuai SOP. Sikap anda sebagai Kepala divisi?</div>
+<div class="opts">
+<label class="opt" id="o24_0"><input type="radio" name="q24" value="0" onchange="onAns(24,0)"><span><strong>A.</strong> Saya minta pimpinan ganti tim agar bisa dikondisikan.</span></label>
+<label class="opt" id="o24_1"><input type="radio" name="q24" value="1" onchange="onAns(24,1)"><span><strong>B.</strong> Saya ajak tim saling hargai kerjasama dan patuhi aturan.</span></label>
+<label class="opt" id="o24_2"><input type="radio" name="q24" value="2" onchange="onAns(24,2)"><span><strong>C.</strong> Saya terima perbedaan sikap individu karena tidak merugikan.</span></label>
+<label class="opt" id="o24_3"><input type="radio" name="q24" value="3" onchange="onAns(24,3)"><span><strong>D.</strong> Saya buat ground rules kolaborasi tim yang harus dipatuhi bersama.</span></label>
+<label class="opt" id="o24_4"><input type="radio" name="q24" value="4" onchange="onAns(24,4)"><span><strong>E.</strong> Saya biarkan tim atur sendiri selagi tidak merugikan.</span></label>
+</div>
+</div>
+<div class="qcard" id="q25">
+<div class="qmeta"><span class="qnum">Soal 25</span><span class="qmat">Sosial Budaya</span><span class="skbdg" id="sb25"></span></div>
+<div class="qtxt">Malam ini sebagian warga adu mulut karena meributkan batas pembagian hasil sawah. Sebagai sesama warga tindakan anda?</div>
+<div class="opts">
+<label class="opt" id="o25_0"><input type="radio" name="q25" value="0" onchange="onAns(25,0)"><span><strong>A.</strong> Saya terima laporan untuk dipikirkan nanti.</span></label>
+<label class="opt" id="o25_1"><input type="radio" name="q25" value="1" onchange="onAns(25,1)"><span><strong>B.</strong> Saya mediasi dan tenangkan kedua belah pihak.</span></label>
+<label class="opt" id="o25_2"><input type="radio" name="q25" value="2" onchange="onAns(25,2)"><span><strong>C.</strong> Saya ajak diskusi dengan kepala dingin untuk cari solusi.</span></label>
+<label class="opt" id="o25_3"><input type="radio" name="q25" value="3" onchange="onAns(25,3)"><span><strong>D.</strong> Saya bentuk musyawarah warga agar menghilangkan konflik.</span></label>
+<label class="opt" id="o25_4"><input type="radio" name="q25" value="4" onchange="onAns(25,4)"><span><strong>E.</strong> Saya tidak ikut campur urusan warga.</span></label>
+</div>
+</div>
+<div class="sec"><h2>BAGIAN D: TEKNOLOGI INFORMASI DAN KOMUNIKASI (TIK)</h2></div>
+<div class="qcard" id="q26">
+<div class="qmeta"><span class="qnum">Soal 26</span><span class="qmat">TIK</span><span class="skbdg" id="sb26"></span></div>
+<div class="qtxt">Rekan tawari software crack gratis cybersecurity 2026 kepada anda karena ia merasa kasihan pada anda sebab tugas belum selesai dan deadline besok. Tindakan anda?</div>
+<div class="opts">
+<label class="opt" id="o26_0"><input type="radio" name="q26" value="0" onchange="onAns(26,0)"><span><strong>A.</strong> Saya pakai saja karena katanya aman semua.</span></label>
+<label class="opt" id="o26_1"><input type="radio" name="q26" value="1" onchange="onAns(26,1)"><span><strong>B.</strong> Saya tolak dan mencari open source legal.</span></label>
+<label class="opt" id="o26_2"><input type="radio" name="q26" value="2" onchange="onAns(26,2)"><span><strong>C.</strong> Saya pakai sementara sampai bisa membeli yang resmi.</span></label>
+<label class="opt" id="o26_3"><input type="radio" name="q26" value="3" onchange="onAns(26,3)"><span><strong>D.</strong> Saya buat policy software legal dan mengaktifkan cloud gratis.</span></label>
+<label class="opt" id="o26_4"><input type="radio" name="q26" value="4" onchange="onAns(26,4)"><span><strong>E.</strong> Saya lapor IT security internal untuk memberikan fitur keamanan.</span></label>
+</div>
+</div>
+<div class="qcard" id="q27">
+<div class="qmeta"><span class="qnum">Soal 27</span><span class="qmat">TIK</span><span class="skbdg" id="sb27"></span></div>
+<div class="qtxt">Rekan senior anti dengan penggunaan komputer baru, sehingga seluruh tugas manual yang dia kerjakan terkumpul dengan lambat. Sebagai Koordinator tindakan anda?</div>
+<div class="opts">
+<label class="opt" id="o27_0"><input type="radio" name="q27" value="0" onchange="onAns(27,0)"><span><strong>A.</strong> Saya bantu pengerjaan manual kalau terkait tugas saya.</span></label>
+<label class="opt" id="o27_1"><input type="radio" name="q27" value="1" onchange="onAns(27,1)"><span><strong>B.</strong> Saya ajak belajar penggunaan komputer karena manfaat besar.</span></label>
+<label class="opt" id="o27_2"><input type="radio" name="q27" value="2" onchange="onAns(27,2)"><span><strong>C.</strong> Saya mengatakan bahwa penggunaan komputer bagus walaupun tidak berminat.</span></label>
+<label class="opt" id="o27_3"><input type="radio" name="q27" value="3" onchange="onAns(27,3)"><span><strong>D.</strong> Saya selalu adaptasi penggunaan komputer terbaru sehari-hari.</span></label>
+<label class="opt" id="o27_4"><input type="radio" name="q27" value="4" onchange="onAns(27,4)"><span><strong>E.</strong> Saya biarkan selama tidak ganggu kerja saya.</span></label>
+</div>
+</div>
+<div class="qcard" id="q28">
+<div class="qmeta"><span class="qnum">Soal 28</span><span class="qmat">TIK</span><span class="skbdg" id="sb28"></span></div>
+<div class="qtxt">Perusahaan anda merubah peraturan sistem cloud backup baru, rekan anda belum pengalaman dalam menggunakannya. Sikap anda sebagai Kepala admin?</div>
+<div class="opts">
+<label class="opt" id="o28_0"><input type="radio" name="q28" value="0" onchange="onAns(28,0)"><span><strong>A.</strong> Saya arahkan rekan menggunakan perangkat lama yang sudah biasa.</span></label>
+<label class="opt" id="o28_1"><input type="radio" name="q28" value="1" onchange="onAns(28,1)"><span><strong>B.</strong> Saya arahkan rekan mencari info pembelajaran layanan cloud skala besar.</span></label>
+<label class="opt" id="o28_2"><input type="radio" name="q28" value="2" onchange="onAns(28,2)"><span><strong>C.</strong> Saya bersama rekan kunjungi situs resmi dan mempelajari.</span></label>
+<label class="opt" id="o28_3"><input type="radio" name="q28" value="3" onchange="onAns(28,3)"><span><strong>D.</strong> Saya bentuk forum diskusi implementasi cloud.</span></label>
+<label class="opt" id="o28_4"><input type="radio" name="q28" value="4" onchange="onAns(28,4)"><span><strong>E.</strong> Saya tunggu training resmi cloud backup.</span></label>
+</div>
+</div>
+<div class="qcard" id="q29">
+<div class="qmeta"><span class="qnum">Soal 29</span><span class="qmat">TIK</span><span class="skbdg" id="sb29"></span></div>
+<div class="qtxt">Teknologi AI security terbaru akan diterapkan pada proses pelayanan. Sebagian besar penduduk adalah lansia yang sudah pasti belum paham dalam proses penggunaan. Sikap Anda?</div>
+<div class="opts">
+<label class="opt" id="o29_0"><input type="radio" name="q29" value="0" onchange="onAns(29,0)"><span><strong>A.</strong> Saya yakin sistem lama masih aman jadi tetap pergunakan yang lama.</span></label>
+<label class="opt" id="o29_1"><input type="radio" name="q29" value="1" onchange="onAns(29,1)"><span><strong>B.</strong> Saya ikut workshop khusus AI security dan memberikan sosialisasi di desa.</span></label>
+<label class="opt" id="o29_2"><input type="radio" name="q29" value="2" onchange="onAns(29,2)"><span><strong>C.</strong> Saya pantau perkembangan sebelum terapkan.</span></label>
+<label class="opt" id="o29_3"><input type="radio" name="q29" value="3" onchange="onAns(29,3)"><span><strong>D.</strong> Saya buat forum dan training bawahan cara penggunaan AI security.</span></label>
+<label class="opt" id="o29_4"><input type="radio" name="q29" value="4" onchange="onAns(29,4)"><span><strong>E.</strong> Saya tunda sampai paham sendiri.</span></label>
+</div>
+</div>
+<div class="qcard" id="q30">
+<div class="qmeta"><span class="qnum">Soal 30</span><span class="qmat">TIK</span><span class="skbdg" id="sb30"></span></div>
+<div class="qtxt">Aplikasi DTKS error dan akibatnya beberapa warga miskin tak terdata. Sebagai staf apa yang dilakukan?</div>
+<div class="opts">
+<label class="opt" id="o30_0"><input type="radio" name="q30" value="0" onchange="onAns(30,0)"><span><strong>A.</strong> Saya sarankan warga urus manual dulu.</span></label>
+<label class="opt" id="o30_1"><input type="radio" name="q30" value="1" onchange="onAns(30,1)"><span><strong>B.</strong> Saya pelajari aplikasi DTKS sendiri.</span></label>
+<label class="opt" id="o30_2"><input type="radio" name="q30" value="2" onchange="onAns(30,2)"><span><strong>C.</strong> Saya berkoordinasi dengan Dukcapil untuk sinkronisasi data.</span></label>
+<label class="opt" id="o30_3"><input type="radio" name="q30" value="3" onchange="onAns(30,3)"><span><strong>D.</strong> Saya buat pertemuan integrasi dan laksanakan DTKS real-time.</span></label>
+<label class="opt" id="o30_4"><input type="radio" name="q30" value="4" onchange="onAns(30,4)"><span><strong>E.</strong> Saya anggap urusan Dinas Sosial.</span></label>
+</div>
+</div>
+<div class="sec"><h2>BAGIAN E: PROFESIONALISME</h2></div>
+<div class="qcard" id="q31">
+<div class="qmeta"><span class="qnum">Soal 31</span><span class="qmat">Profesionalisme</span><span class="skbdg" id="sb31"></span></div>
+<div class="qtxt">Anda adalah perwakilan kantor untuk kompetisi riset nasional namun jadwalnya bentrok dengan deadline laporan keuangan 2026. Sebagai pekerja profesional sikap Anda?</div>
+<div class="opts">
+<label class="opt" id="o31_0"><input type="radio" name="q31" value="0" onchange="onAns(31,0)"><span><strong>A.</strong> Saya skip kompetisi dan menjalankan pengerjaan laporan prioritas.</span></label>
+<label class="opt" id="o31_1"><input type="radio" name="q31" value="1" onchange="onAns(31,1)"><span><strong>B.</strong> Saya optimasi waktu dan kolab bersama rekan lain.</span></label>
+<label class="opt" id="o31_2"><input type="radio" name="q31" value="2" onchange="onAns(31,2)"><span><strong>C.</strong> Saya kerjakan pengerjaan laporan sebelum deadline sehingga bisa fokus pada perlombaan.</span></label>
+<label class="opt" id="o31_3"><input type="radio" name="q31" value="3" onchange="onAns(31,3)"><span><strong>D.</strong> Saya mendelegasi laporan kepada staff dan tetap fokus riset kompetisi.</span></label>
+<label class="opt" id="o31_4"><input type="radio" name="q31" value="4" onchange="onAns(31,4)"><span><strong>E.</strong> Saya menjelaskan kondisi kepada atasan dan mendiskusikan solusi bersama.</span></label>
+</div>
+</div>
+<div class="qcard" id="q32">
+<div class="qmeta"><span class="qnum">Soal 32</span><span class="qmat">Profesionalisme</span><span class="skbdg" id="sb32"></span></div>
+<div class="qtxt">Kursus Inggris intensif yang harus dilakukan ternyata bentrok dengan proyek penting. Sebagai seorang Ketua divisi. Tindakan anda?</div>
+<div class="opts">
+<label class="opt" id="o32_0"><input type="radio" name="q32" value="0" onchange="onAns(32,0)"><span><strong>A.</strong> Saya prioritaskan proyek penting dulu.</span></label>
+<label class="opt" id="o32_1"><input type="radio" name="q32" value="1" onchange="onAns(32,1)"><span><strong>B.</strong> Saya ikut sela-sela waktu luang.</span></label>
+<label class="opt" id="o32_2"><input type="radio" name="q32" value="2" onchange="onAns(32,2)"><span><strong>C.</strong> Saya optimasi waktu selesai sebelum kursus.</span></label>
+<label class="opt" id="o32_3"><input type="radio" name="q32" value="3" onchange="onAns(32,3)"><span><strong>D.</strong> Saya ajak tim kursus + selesai proyek.</span></label>
+<label class="opt" id="o32_4"><input type="radio" name="q32" value="4" onchange="onAns(32,4)"><span><strong>E.</strong> Saya rasa Inggris sudah cukup.</span></label>
+</div>
+</div>
+<div class="qcard" id="q33">
+<div class="qmeta"><span class="qnum">Soal 33</span><span class="qmat">Profesionalisme</span><span class="skbdg" id="sb33"></span></div>
+<div class="qtxt">Laporan keuangan baru dikirim jam 15.00. Namun ada kesalahan dan tidak sesuai dengan SOP. Sikap anda adalah?</div>
+<div class="opts">
+<label class="opt" id="o33_0"><input type="radio" name="q33" value="0" onchange="onAns(33,0)"><span><strong>A.</strong> Saya sesuaikan beberapa bagian dengan cepat.</span></label>
+<label class="opt" id="o33_1"><input type="radio" name="q33" value="1" onchange="onAns(33,1)"><span><strong>B.</strong> Saya revisi total laporan sesuai standar baru sebelum diedarkan.</span></label>
+<label class="opt" id="o33_2"><input type="radio" name="q33" value="2" onchange="onAns(33,2)"><span><strong>C.</strong> Saya minta seluruh rekan cek ulang laporan.</span></label>
+<label class="opt" id="o33_3"><input type="radio" name="q33" value="3" onchange="onAns(33,3)"><span><strong>D.</strong> Saya revisi seluruh laporan standar baru.</span></label>
+<label class="opt" id="o33_4"><input type="radio" name="q33" value="4" onchange="onAns(33,4)"><span><strong>E.</strong> Saya lanjutkan final seperti semula.</span></label>
+</div>
+</div>
+<div class="qcard" id="q34">
+<div class="qmeta"><span class="qnum">Soal 34</span><span class="qmat">Profesionalisme</span><span class="skbdg" id="sb34"></span></div>
+<div class="qtxt">Tender nasional akan melakukan rapat persetujuan siang ini. Tetapi dokumen resmi kurang dan waktu sangat singkat. Sikap anda?</div>
+<div class="opts">
+<label class="opt" id="o34_0"><input type="radio" name="q34" value="0" onchange="onAns(34,0)"><span><strong>A.</strong> Saya paham dokumen resmi penting tetapi waktu tidak memadai.</span></label>
+<label class="opt" id="o34_1"><input type="radio" name="q34" value="1" onchange="onAns(34,1)"><span><strong>B.</strong> Saya tambah dokumen tidak resmi agar lengkap.</span></label>
+<label class="opt" id="o34_2"><input type="radio" name="q34" value="2" onchange="onAns(34,2)"><span><strong>C.</strong> Saya upayakan dokumen sah tetap ada meski memakan waktu.</span></label>
+<label class="opt" id="o34_3"><input type="radio" name="q34" value="3" onchange="onAns(34,3)"><span><strong>D.</strong> Saya siapkan sistem dokumen resmi melalui daring.</span></label>
+<label class="opt" id="o34_4"><input type="radio" name="q34" value="4" onchange="onAns(34,4)"><span><strong>E.</strong> Saya ikut tender pakai data yang ada saja.</span></label>
+</div>
+</div>
+<div class="qcard" id="q35">
+<div class="qmeta"><span class="qnum">Soal 35</span><span class="qmat">Profesionalisme</span><span class="skbdg" id="sb35"></span></div>
+<div class="qtxt">Ide Anda benar tapi rekan yang mengadopsinya tidak mau mengakui bahwa ide itu dari anda. Saat rapat evaluasi apa yang akan anda lakukan?</div>
+<div class="opts">
+<label class="opt" id="o35_0"><input type="radio" name="q35" value="0" onchange="onAns(35,0)"><span><strong>A.</strong> Saya dengar sampai selesai tanpa komentar.</span></label>
+<label class="opt" id="o35_1"><input type="radio" name="q35" value="1" onchange="onAns(35,1)"><span><strong>B.</strong> Saya potong dan jelaskan bahwa itu ide saya tepat.</span></label>
+<label class="opt" id="o35_2"><input type="radio" name="q35" value="2" onchange="onAns(35,2)"><span><strong>C.</strong> Saya apresiasi rekan dan tetap menyampaikan bahwa ini ide saya.</span></label>
+<label class="opt" id="o35_3"><input type="radio" name="q35" value="3" onchange="onAns(35,3)"><span><strong>D.</strong> Saya tunggu giliran lalu memberi tanggapan.</span></label>
+<label class="opt" id="o35_4"><input type="radio" name="q35" value="4" onchange="onAns(35,4)"><span><strong>E.</strong> Saya kritik pedas rekan tersebut karena berperilaku curang.</span></label>
+</div>
+</div>
+<div class="qcard" id="q36">
+<div class="qmeta"><span class="qnum">Soal 36</span><span class="qmat">Profesionalisme</span><span class="skbdg" id="sb36"></span></div>
+<div class="qtxt">Tetangga anda melakukan suap untuk meloloskan anak dalam proses PMB di sekolah terkenal. Sebagai salah satu guru terhormat anda memiliki kewenangan terhadap proses seleksi. Kali ini Anda butuh uang karena anak kecelakaan motor. Tindakan anda?</div>
+<div class="opts">
+<label class="opt" id="o36_0"><input type="radio" name="q36" value="0" onchange="onAns(36,0)"><span><strong>A.</strong> Saya tolak suap dan laporkan ke kepala sekolah.</span></label>
+<label class="opt" id="o36_1"><input type="radio" name="q36" value="1" onchange="onAns(36,1)"><span><strong>B.</strong> Saya sarankan ikut seleksi normal.</span></label>
+<label class="opt" id="o36_2"><input type="radio" name="q36" value="2" onchange="onAns(36,2)"><span><strong>C.</strong> Saya loloskan demi tolong tetangga.</span></label>
+<label class="opt" id="o36_3"><input type="radio" name="q36" value="3" onchange="onAns(36,3)"><span><strong>D.</strong> Saya ajak ikuti jalur resmi adil.</span></label>
+<label class="opt" id="o36_4"><input type="radio" name="q36" value="4" onchange="onAns(36,4)"><span><strong>E.</strong> Saya pertimbangkan imbalan uangnya.</span></label>
+</div>
+</div>
+<div class="qcard" id="q37">
+<div class="qmeta"><span class="qnum">Soal 37</span><span class="qmat">Profesionalisme</span><span class="skbdg" id="sb37"></span></div>
+<div class="qtxt">Bonus dosen dipotong karena penyesuaian anggaran, rekan resah karena khawatir akan terus terjadi hal yang sama. Sebagai senior 15 tahun. Tindakan anda?</div>
+<div class="opts">
+<label class="opt" id="o37_0"><input type="radio" name="q37" value="0" onchange="onAns(37,0)"><span><strong>A.</strong> Saya tetap kerja tanpa prestasi tinggi.</span></label>
+<label class="opt" id="o37_1"><input type="radio" name="q37" value="1" onchange="onAns(37,1)"><span><strong>B.</strong> Saya ajak fokus seluruh rekan dalam mengajar mahasiswa.</span></label>
+<label class="opt" id="o37_2"><input type="radio" name="q37" value="2" onchange="onAns(37,2)"><span><strong>C.</strong> Saya pertimbangkan pindah institusi.</span></label>
+<label class="opt" id="o37_3"><input type="radio" name="q37" value="3" onchange="onAns(37,3)"><span><strong>D.</strong> Saya targetkan prestasi pribadi.</span></label>
+<label class="opt" id="o37_4"><input type="radio" name="q37" value="4" onchange="onAns(37,4)"><span><strong>E.</strong> Saya resign karena situasi tidak kondusif.</span></label>
+</div>
+</div>
+<div class="qcard" id="q38">
+<div class="qmeta"><span class="qnum">Soal 38</span><span class="qmat">Profesionalisme</span><span class="skbdg" id="sb38"></span></div>
+<div class="qtxt">Profit tipis dan banyak karyawan resign. Sebagai Sales executive sikap anda?</div>
+<div class="opts">
+<label class="opt" id="o38_0"><input type="radio" name="q38" value="0" onchange="onAns(38,0)"><span><strong>A.</strong> Saya optimalkan peran sesuai kapasitas.</span></label>
+<label class="opt" id="o38_1"><input type="radio" name="q38" value="1" onchange="onAns(38,1)"><span><strong>B.</strong> Saya buat iklan digital profit menarik.</span></label>
+<label class="opt" id="o38_2"><input type="radio" name="q38" value="2" onchange="onAns(38,2)"><span><strong>C.</strong> Saya tahu harus kontribusi terbaik.</span></label>
+<label class="opt" id="o38_3"><input type="radio" name="q38" value="3" onchange="onAns(38,3)"><span><strong>D.</strong> Saya pakai modal perusahaan promosi.</span></label>
+<label class="opt" id="o38_4"><input type="radio" name="q38" value="4" onchange="onAns(38,4)"><span><strong>E.</strong> Saya rasa tidak berdampak besar.</span></label>
+</div>
+</div>
+<div class="qcard" id="q39">
+<div class="qmeta"><span class="qnum">Soal 39</span><span class="qmat">Profesionalisme</span><span class="skbdg" id="sb39"></span></div>
+<div class="qtxt">Akreditasi prodi jelek karena rata-rata lulusan hanya mampu di minimal 6 tahun. Saran anda selaku dosen tetap prodi tersebut adalah?</div>
+<div class="opts">
+<label class="opt" id="o39_0"><input type="radio" name="q39" value="0" onchange="onAns(39,0)"><span><strong>A.</strong> Saya buat pelatihan skripsi intensif.</span></label>
+<label class="opt" id="o39_1"><input type="radio" name="q39" value="1" onchange="onAns(39,1)"><span><strong>B.</strong> Saya libatkan dosen-mahasiswa solusi.</span></label>
+<label class="opt" id="o39_2"><input type="radio" name="q39" value="2" onchange="onAns(39,2)"><span><strong>C.</strong> Saya berikan hak penuh dosen bimbing.</span></label>
+<label class="opt" id="o39_3"><input type="radio" name="q39" value="3" onchange="onAns(39,3)"><span><strong>D.</strong> Saya minta laporan progres bimbingan.</span></label>
+<label class="opt" id="o39_4"><input type="radio" name="q39" value="4" onchange="onAns(39,4)"><span><strong>E.</strong> Saya anggap tugas ketua prodi.</span></label>
+</div>
+</div>
+<div class="qcard" id="q40">
+<div class="qmeta"><span class="qnum">Soal 40</span><span class="qmat">Profesionalisme</span><span class="skbdg" id="sb40"></span></div>
+<div class="qtxt">Sistem pengembangan karir ternyata hanya ditujukan kepada karyawan mayoritas. Sebagai kepala divisi baru sikap anda?</div>
+<div class="opts">
+<label class="opt" id="o40_0"><input type="radio" name="q40" value="0" onchange="onAns(40,0)"><span><strong>A.</strong> Saya tidak ubah kebiasaan lama.</span></label>
+<label class="opt" id="o40_1"><input type="radio" name="q40" value="1" onchange="onAns(40,1)"><span><strong>B.</strong> Saya susun sistem karir transparan adil.</span></label>
+<label class="opt" id="o40_2"><input type="radio" name="q40" value="2" onchange="onAns(40,2)"><span><strong>C.</strong> Saya akomodasi kebutuhan proporsional.</span></label>
+<label class="opt" id="o40_3"><input type="radio" name="q40" value="3" onchange="onAns(40,3)"><span><strong>D.</strong> Saya tinjau ulang mekanisme karir.</span></label>
+<label class="opt" id="o40_4"><input type="radio" name="q40" value="4" onchange="onAns(40,4)"><span><strong>E.</strong> Saya harap minoritas dapat kesempatan.</span></label>
+</div>
+</div>
+<div class="sec"><h2>BAGIAN F: ANTI RADIKALISME</h2></div>
+<div class="qcard" id="q41">
+<div class="qmeta"><span class="qnum">Soal 41</span><span class="qmat">Anti Radikalisme</span><span class="skbdg" id="sb41"></span></div>
+<div class="qtxt">Berita hoax yang menjelekkan minoritas warga Batak Toba tersebar di medsos, sahabat anda share informasi ke grup RT. Sikap anda?</div>
+<div class="opts">
+<label class="opt" id="o41_0"><input type="radio" name="q41" value="0" onchange="onAns(41,0)"><span><strong>A.</strong> Saya share biar warga aware bahaya.</span></label>
+<label class="opt" id="o41_1"><input type="radio" name="q41" value="1" onchange="onAns(41,1)"><span><strong>B.</strong> Saya verifikasi fakta dan edukasi grup.</span></label>
+<label class="opt" id="o41_2"><input type="radio" name="q41" value="2" onchange="onAns(41,2)"><span><strong>C.</strong> Saya ignore, bukan urusan RT.</span></label>
+<label class="opt" id="o41_3"><input type="radio" name="q41" value="3" onchange="onAns(41,3)"><span><strong>D.</strong> Saya buat forum dialog lintas etnis verifikasi.</span></label>
+<label class="opt" id="o41_4"><input type="radio" name="q41" value="4" onchange="onAns(41,4)"><span><strong>E.</strong> Saya blokir sahabat penyebar hoax.</span></label>
+</div>
+</div>
+<div class="qcard" id="q42">
+<div class="qmeta"><span class="qnum">Soal 42</span><span class="qmat">Anti Radikalisme</span><span class="skbdg" id="sb42"></span></div>
+<div class="qtxt">Rekan tolak konsultan etnis minoritas karena dianggap aneh dan tidak sesuai, padahal usulan yang diberikan sangat alternatif dan track record bekerja bagus. Sikap anda?</div>
+<div class="opts">
+<label class="opt" id="o42_0"><input type="radio" name="q42" value="0" onchange="onAns(42,0)"><span><strong>A.</strong> Saya panggil diskusi ke pimpinan.</span></label>
+<label class="opt" id="o42_1"><input type="radio" name="q42" value="1" onchange="onAns(42,1)"><span><strong>B.</strong> Saya undang 2 konsultan presentasi.</span></label>
+<label class="opt" id="o42_2"><input type="radio" name="q42" value="2" onchange="onAns(42,2)"><span><strong>C.</strong> Saya pertahankan demi hargai minoritas.</span></label>
+<label class="opt" id="o42_3"><input type="radio" name="q42" value="3" onchange="onAns(42,3)"><span><strong>D.</strong> Saya pertimbangkan usulan tim.</span></label>
+<label class="opt" id="o42_4"><input type="radio" name="q42" value="4" onchange="onAns(42,4)"><span><strong>E.</strong> Saya keluarkan anggota tim.</span></label>
+</div>
+</div>
+<div class="qcard" id="q43">
+<div class="qmeta"><span class="qnum">Soal 43</span><span class="qmat">Anti Radikalisme</span><span class="skbdg" id="sb43"></span></div>
+<div class="qtxt">Rumor manajer baru yang sangat intoleran terhadap agama minoritas beredar di kantor. Teman khawatir karena dia termasuk minoritas. Sikap anda?</div>
+<div class="opts">
+<label class="opt" id="o43_0"><input type="radio" name="q43" value="0" onchange="onAns(43,0)"><span><strong>A.</strong> Saya ajak cari info valid bersama.</span></label>
+<label class="opt" id="o43_1"><input type="radio" name="q43" value="1" onchange="onAns(43,1)"><span><strong>B.</strong> Saya tanya langsung ke manajer.</span></label>
+<label class="opt" id="o43_2"><input type="radio" name="q43" value="2" onchange="onAns(43,2)"><span><strong>C.</strong> Saya yakin rumor pasti benar.</span></label>
+<label class="opt" id="o43_3"><input type="radio" name="q43" value="3" onchange="onAns(43,3)"><span><strong>D.</strong> Saya tanya banyak orang konfirmasi.</span></label>
+<label class="opt" id="o43_4"><input type="radio" name="q43" value="4" onchange="onAns(43,4)"><span><strong>E.</strong> Saya tidak khawatir ganti manajer.</span></label>
+</div>
+</div>
+<div class="qcard" id="q44">
+<div class="qmeta"><span class="qnum">Soal 44</span><span class="qmat">Anti Radikalisme</span><span class="skbdg" id="sb44"></span></div>
+<div class="qtxt">Teman yang vegetarian diejek oleh rekan lain karena menu ulang tahunnya seluruhnya adalah sayuran dan buah. Sikap anda melihat hal tersebut?</div>
+<div class="opts">
+<label class="opt" id="o44_0"><input type="radio" name="q44" value="0" onchange="onAns(44,0)"><span><strong>A.</strong> Saya tidak ikut-ikutan ejekan.</span></label>
+<label class="opt" id="o44_1"><input type="radio" name="q44" value="1" onchange="onAns(44,1)"><span><strong>B.</strong> Saya hentikan dan ingatkan kemanusiaan.</span></label>
+<label class="opt" id="o44_2"><input type="radio" name="q44" value="2" onchange="onAns(44,2)"><span><strong>C.</strong> Saya makan apa adanya syukur.</span></label>
+<label class="opt" id="o44_3"><input type="radio" name="q44" value="3" onchange="onAns(44,3)"><span><strong>D.</strong> Saya ingatkan hormati pilihan orang lain.</span></label>
+<label class="opt" id="o44_4"><input type="radio" name="q44" value="4" onchange="onAns(44,4)"><span><strong>E.</strong> Saya anggap candaan pertemanan.</span></label>
+</div>
+</div>
+<div class="qcard" id="q45">
+<div class="qmeta"><span class="qnum">Soal 45</span><span class="qmat">Anti Radikalisme</span><span class="skbdg" id="sb45"></span></div>
+<div class="qtxt">Ketua RT menunjuk satpam komplek tanpa musyawarah, warga protes karena tidak mengenal siapa satpam baru tersebut. Sikap anda menyikapi hal tersebut adalah?</div>
+<div class="opts">
+<label class="opt" id="o45_0"><input type="radio" name="q45" value="0" onchange="onAns(45,0)"><span><strong>A.</strong> Saya setuju tunjuk langsung efisien.</span></label>
+<label class="opt" id="o45_1"><input type="radio" name="q45" value="1" onchange="onAns(45,1)"><span><strong>B.</strong> Saya ingatkan musyawarah warga.</span></label>
+<label class="opt" id="o45_2"><input type="radio" name="q45" value="2" onchange="onAns(45,2)"><span><strong>C.</strong> Saya ajak RT-warga musyawarah.</span></label>
+<label class="opt" id="o45_3"><input type="radio" name="q45" value="3" onchange="onAns(45,3)"><span><strong>D.</strong> Saya mungkin bisa ingatkan RT.</span></label>
+<label class="opt" id="o45_4"><input type="radio" name="q45" value="4" onchange="onAns(45,4)"><span><strong>E.</strong> Saya biarkan warga protes sendiri.</span></label>
+</div>
+</div>
+  </div>
+  <div class="submit-area">
+    <button class="btn-sub" id="btnSub">&#10003; Selesai &amp; Lihat Skor</button>
+  </div>
+</div>
+</div>
+<script>
+var SCORES = [
+  [2,3,4,5,1],
+  [5,2,1,3,4],
+  [3,4,2,5,1],
+  [2,5,1,3,4],
+  [1,5,3,4,2],
+  [2,3,4,1,5],
+  [5,1,3,4,2],
+  [1,2,3,5,4],
+  [4,1,2,5,3],
+  [2,1,3,4,5],
+  [4,2,5,3,1],
+  [5,4,1,3,2],
+  [1,4,5,3,2],
+  [2,4,5,3,1],
+  [5,1,3,4,2],
+  [2,1,4,5,3],
+  [5,2,1,4,3],
+  [2,5,3,4,1],
+  [1,2,4,5,3],
+  [1,3,2,4,5],
+  [5,1,4,2,3],
+  [2,3,1,4,5],
+  [4,2,5,3,1],
+  [4,2,3,1,5],
+  [1,4,3,2,5],
+  [4,3,1,5,2],
+  [2,3,5,4,1],
+  [4,1,5,2,3],
+  [1,3,5,2,4],
+  [3,5,1,2,4],
+  [5,4,2,3,1],
+  [1,2,3,5,4],
+  [2,3,1,4,5],
+  [3,2,1,5,4],
+  [4,2,1,3,5],
+  [3,5,4,2,1],
+  [5,4,2,1,3],
+  [5,4,1,3,2],
+  [3,5,1,4,2],
+  [4,5,3,1,2],
+  [3,5,1,2,4],
+  [4,3,1,2,5],
+  [4,5,1,3,2],
+  [2,4,5,3,1],
+  [2,1,5,4,3],
+];
+var MATS = ["Pelayanan Publik","Pelayanan Publik","Pelayanan Publik","Pelayanan Publik","Pelayanan Publik","Pelayanan Publik","Pelayanan Publik","Pelayanan Publik","Pelayanan Publik","Pelayanan Publik","Jejaring Kerja","Jejaring Kerja","Jejaring Kerja","Jejaring Kerja","Jejaring Kerja","Jejaring Kerja","Jejaring Kerja","Jejaring Kerja","Jejaring Kerja","Jejaring Kerja","Sosial Budaya","Sosial Budaya","Sosial Budaya","Sosial Budaya","Sosial Budaya","TIK","TIK","TIK","TIK","TIK","Profesionalisme","Profesionalisme","Profesionalisme","Profesionalisme","Profesionalisme","Profesionalisme","Profesionalisme","Profesionalisme","Profesionalisme","Profesionalisme","Anti Radikalisme","Anti Radikalisme","Anti Radikalisme","Anti Radikalisme","Anti Radikalisme"];
+var ans={},total=0,submitted=false,tLeft=1200,tInt=null;
+function onAns(no,val){if(submitted)return;var was=ans.hasOwnProperty(no);ans[no]=val;if(!was){total++;updateProg();}for(var i=0;i<5;i++){var el=document.getElementById("o"+no+"_"+i);if(el)el.className="opt"+(i===val?" sel":"");}var c=document.getElementById("q"+no);if(c)c.className="qcard";}
+function updateProg(){document.getElementById("progTxt").innerHTML=total+" / 45 dijawab";document.getElementById("progFill").style.width=Math.round((total/45)*100)+"%";}
+function updateTimer(){var m=Math.floor(tLeft/60),s=tLeft%60;document.getElementById("timerTxt").innerHTML=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;var tb=document.getElementById("timerBox");tb.className=tLeft<=60?"timer t-red":tLeft<=300?"timer t-orange":"timer t-blue";}
+function startTimer(){tInt=setInterval(function(){if(submitted){clearInterval(tInt);return;}tLeft--;updateTimer();if(tLeft<=0){clearInterval(tInt);submitted=true;document.getElementById("overlay").className="overlay on";}},1000);}
+function showResult(){var tot=0,bag={"Pelayanan Publik":[0,50],"Jejaring Kerja":[0,50],"Sosial Budaya":[0,25],"TIK":[0,25],"Profesionalisme":[0,50],"Anti Radikalisme":[0,25]};for(var i=0;i<45;i++){var no=i+1,v=ans.hasOwnProperty(no)?ans[no]:-1,sc=v>=0?SCORES[i][v]:0;tot+=sc;var m=MATS[i];if(bag[m])bag[m][0]+=sc;var bd=document.getElementById("sb"+no);if(bd){bd.innerHTML="Skor: "+sc;bd.className="skbdg on sk"+sc;}}var pct=Math.round((tot/225)*100);document.getElementById("resScore").innerHTML=tot;document.getElementById("resLabel").innerHTML=(pct>=90?"Luar Biasa!":pct>=75?"Bagus!":pct>=60?"Cukup Baik":"Perlu Latihan Lagi")+" ("+pct+"%)";document.getElementById("resSub").innerHTML="Nilai kamu "+tot+" dari maksimal 225 poin.";var tbl="<tr><th>Bagian</th><th>Skor</th><th>Max</th><th>%</th></tr>",keys=["Pelayanan Publik","Jejaring Kerja","Sosial Budaya","TIK","Profesionalisme","Anti Radikalisme"];for(var k=0;k<keys.length;k++){var nm=keys[k],vs=bag[nm][0],vmx=bag[nm][1],p2=Math.round((vs/vmx)*100);tbl+="<tr><td>"+nm+"</td><td><span class='pill'>"+vs+"</span></td><td>"+vmx+"</td><td>"+p2+"%</td></tr>";}document.getElementById("resTable").innerHTML=tbl;var rp=document.getElementById("resPanel");rp.className="res on";rp.scrollIntoView({behavior:"smooth"});}
+function doSubmit(){var un=[];for(var i=1;i<=45;i++){if(!ans.hasOwnProperty(i))un.push(i);}if(un.length>0){var al=document.getElementById("alrt");al.innerHTML="Masih ada "+un.length+" soal belum dijawab (No: "+un.slice(0,8).join(", ")+(un.length>8?"...":"")+")";al.className="alrt on";for(var j=0;j<un.length;j++){var c=document.getElementById("q"+un[j]);if(c)c.className="qcard err";}document.getElementById("q"+un[0]).scrollIntoView({behavior:"smooth",block:"center"});return;}document.getElementById("alrt").className="alrt";submitted=true;clearInterval(tInt);showResult();}
+function doReview(){for(var i=0;i<45;i++){var no=i+1,v=ans.hasOwnProperty(no)?ans[no]:-1,mx=Math.max(SCORES[i][0],SCORES[i][1],SCORES[i][2],SCORES[i][3],SCORES[i][4]);for(var j=0;j<5;j++){var el=document.getElementById("o"+no+"_"+j);if(!el)continue;el.className="opt";if(j===v)el.className="opt "+(SCORES[i][j]===mx?"ok":"no");else if(SCORES[i][j]===mx)el.className="opt ok";}}document.getElementById("q1").scrollIntoView({behavior:"smooth"});}
+function doReset(){ans={};total=0;submitted=false;tLeft=1200;updateProg();updateTimer();document.getElementById("resPanel").className="res";document.getElementById("alrt").className="alrt";var r=document.querySelectorAll("input[type=radio]");for(var i=0;i<r.length;i++)r[i].checked=false;var o=document.querySelectorAll(".opt");for(var i=0;i<o.length;i++)o[i].className="opt";var c=document.querySelectorAll(".qcard");for(var i=0;i<c.length;i++)c[i].className="qcard";var b=document.querySelectorAll(".skbdg");for(var i=0;i<b.length;i++){b[i].className="skbdg";b[i].innerHTML="";}clearInterval(tInt);startTimer();window.scrollTo(0,0);}
+document.getElementById("btnMulai").onclick=function(){document.getElementById("startScreen").style.display="none";document.getElementById("mainContent").style.display="block";startTimer();window.scrollTo(0,0);};
+document.getElementById("btnOv").onclick=function(){document.getElementById("overlay").className="overlay";showResult();};
+document.getElementById("btnSub").onclick=doSubmit;
+document.getElementById("btnRev").onclick=doReview;
+document.getElementById("btnRst").onclick=doReset;
+</script>
+</body>
+</html>
